@@ -16,12 +16,13 @@ Continue the first macOS implementation of a Sub2API menu bar usage monitor. The
 
 ## First tasks on a Mac
 
-1. Open this folder in Codex on macOS and run `swift test`; fix any SDK/compiler issues.
-2. Create a private GitHub repository and push this local commit. With GitHub CLI authenticated, run `gh repo create sub2api-status --private --source=. --remote=origin --push` from the project folder.
-3. Run `swift run`, configure a real Sub2API deployment, and inspect the actual `/v1/usage` JSON.
-4. Adjust response decoding to match that deployment, especially cache, request, and token statistics.
-5. Run `./scripts/package-macos.sh` and verify the app bundle opens and the Keychain prompt behaves correctly.
-6. Push a `v0.1.0` tag after the macOS test passes to produce the first GitHub release ZIP.
+The repository is public at `https://github.com/aaa123445/Sub2API-Status`. Clone it on the Mac, then:
+
+1. Run `swift test` and fix any SDK/compiler issues.
+2. Run `swift run`, configure a real Sub2API deployment, and inspect the actual `/v1/usage` JSON.
+3. Adjust response decoding to match that deployment, especially cache, request, and token statistics.
+4. Run `./scripts/package-macos.sh` and verify the app bundle opens and the Keychain prompt behaves correctly.
+5. Push a `v0.1.0` tag after the macOS test passes to produce the first GitHub release ZIP.
 
 ## Known boundaries
 
