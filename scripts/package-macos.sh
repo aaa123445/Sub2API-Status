@@ -5,6 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="Sub2API Status"
 BUILD_DIR="$ROOT/build"
 APP_DIR="$BUILD_DIR/$APP_NAME.app"
+DMG_ROOT="$BUILD_DIR/dmg-root"
 
 cd "$ROOT"
 swift build -c release
@@ -27,5 +28,16 @@ PLIST
 codesign --force --deep --sign - "$APP_DIR"
 cd "$BUILD_DIR"
 ARCH="$(uname -m)"
-ditto -c -k --sequesterRsrc --keepParent "$APP_NAME.app" "$APP_NAME-macos-$ARCH.zip"
-echo "Created $BUILD_DIR/$APP_NAME-macos-$ARCH.zip"
+ZIP_PATH="$BUILD_DIR/$APP_NAME-macos-$ARCH.zip"
+DMG_PATH="$BUILD_DIR/$APP_NAME-macos-$ARCH.dmg"
+ditto -c -k --sequesterRsrc --keepParent "$APP_NAME.app" "$ZIP_PATH"
+
+rm -rf "$DMG_ROOT"
+mkdir -p "$DMG_ROOT"
+ditto "$APP_DIR" "$DMG_ROOT/$APP_NAME.app"
+ln -s /Applications "$DMG_ROOT/Applications"
+hdiutil create -volname "$APP_NAME" -srcfolder "$DMG_ROOT" -ov -format UDZO "$DMG_PATH"
+rm -rf "$DMG_ROOT"
+
+echo "Created $ZIP_PATH"
+echo "Created $DMG_PATH"
