@@ -23,6 +23,7 @@ enum KeychainStore {
             let updateStatus = SecItemUpdate(baseQuery as CFDictionary, attributes as CFDictionary)
             guard updateStatus == errSecSuccess else { throw KeychainError(status: updateStatus) }
         } else {
+            guard status == errSecItemNotFound else { throw KeychainError(status: status) }
             var query = baseQuery
             query[kSecValueData as String] = data
             let addStatus = SecItemAdd(query as CFDictionary, nil)

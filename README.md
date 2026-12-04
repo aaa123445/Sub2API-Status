@@ -34,3 +34,21 @@ For a GitHub release, push a version tag such as `v0.1.0`. GitHub Actions builds
 ## Configuration
 
 Open the menu bar popover, choose settings, and enter the Sub2API base URL and API key. The key is kept in Keychain. The app requests `GET {baseURL}/v1/usage` using `Authorization: Bearer <API key>`.
+
+## Usage data source
+
+The menu bar uses the wallet `balance` when present, otherwise the numeric `remaining` quota. USD amounts use the `$` symbol and two decimal places.
+
+The popover shows today's and cumulative usage for the API key used in the request. It reads the corresponding fields under `usage.today` and `usage.total`:
+
+| Metric | Field in each period |
+| --- | --- |
+| Requests | `requests` |
+| Total tokens | `total_tokens` |
+| Cache read tokens | `cache_read_tokens` |
+
+Missing fields show `--`. Cache hit rate is calculated from daily input and cache-read tokens as `cache_read_tokens / (input_tokens + cache_read_tokens)`. Account-wide usage across API keys belongs to the signed-in web dashboard and has a separate authentication scope.
+
+Availability monitoring can probe a configured model with a one-token chat completion request. It is opt-in and can be configured with a model, interval, and chart history length in Settings. Each probe consumes one token. The chart keeps up to 120 recent results.
+
+The menu bar popover supports light, dark, and system appearance modes, with graphite, ocean, emerald, and amber accent presets. Settings are persisted locally.
