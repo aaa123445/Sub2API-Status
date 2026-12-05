@@ -9,7 +9,9 @@ A lightweight macOS menu bar app for viewing Sub2API account usage.
 - Sub2API API key stored in macOS Keychain.
 - Periodic and manual requests to `GET /v1/usage`.
 - Tolerant parsing of balance, remaining quota, request, token, and cache fields.
-- Release workflow for macOS Apple Silicon app bundles.
+- macOS app bundle with a monochrome status-monitor icon.
+- Release workflow with versioned ZIP and DMG installers.
+- Manual GitHub Release update checks in Settings.
 
 The `/v1/usage` endpoint does not expose every dashboard metric on every Sub2API deployment. Fields absent from the response remain unavailable in the UI. The app does not infer cache hit rate from missing data.
 
@@ -29,7 +31,7 @@ For an app bundle:
 open "build/Sub2API Status.app"
 ```
 
-For a GitHub release, push a version tag such as `v0.1.0`. GitHub Actions builds and attaches a ZIP asset for the runner architecture. The initial artifact is ad-hoc signed and will show the normal macOS first-open security prompt.
+For a GitHub release, push a version tag such as `v0.2.0`. GitHub Actions attaches the ZIP for the runner architecture. `./scripts/package-macos.sh` also creates a versioned DMG, which can be attached to the same release. The app is ad-hoc signed and will show the normal macOS first-open security prompt.
 
 ## Configuration
 

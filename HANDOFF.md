@@ -11,8 +11,9 @@ Continue the first macOS implementation of a Sub2API menu bar usage monitor. The
 - `UsageClient.swift` performs a direct `GET /v1/usage` request and parses optional fields without inventing unavailable values.
 - `KeychainStore.swift` stores the API key in macOS Keychain. The server URL is stored in `UserDefaults`.
 - `UsageModel.swift` refreshes every three minutes and retains the last successful snapshot after failures.
-- `scripts/package-macos.sh` creates an app bundle and Apple Silicon ZIP.
-- `.github/workflows/release.yml` builds the ZIP on a macOS GitHub runner when a `v*` tag is pushed.
+- `scripts/package-macos.sh` creates an app bundle with `Resources/AppIcon.icns`, plus versioned ZIP and DMG installers.
+- `.github/workflows/release.yml` attaches the ZIP installer on a macOS GitHub runner when a `v*` tag is pushed. The package script also builds a versioned DMG for attaching to the release.
+- `SettingsView` checks the public GitHub latest-release endpoint and opens the release page when a newer version is available.
 
 ## First tasks on a Mac
 
@@ -22,7 +23,7 @@ The repository is public at `https://github.com/aaa123445/Sub2API-Status`. Clone
 2. Run `swift run`, configure a real Sub2API deployment, and inspect the actual `/v1/usage` JSON.
 3. Adjust response decoding to match that deployment, especially cache, request, and token statistics.
 4. Run `./scripts/package-macos.sh` and verify the app bundle opens and the Keychain prompt behaves correctly.
-5. Push a `v0.1.0` tag after the macOS test passes to produce the first GitHub release ZIP.
+5. Increment `GitHubUpdateChecker.currentVersion` and the matching build number before publishing a new `v*` release tag. The package script reads its marketing version from the update checker.
 
 ## Known boundaries
 
